@@ -4,13 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>진명구조기술사사무소 (JMSE)</title>
-<style>body{font-family:"Malgun Gothic",sans-serif;max-width:640px;margin:48px auto;padding:0 20px;line-height:1.7;color:#222}</style>
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Malgun Gothic",sans-serif;line-height:1.7;color:#1f2933;background:#fff;word-break:keep-all}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:18px 0;border-bottom:1px solid #dde3ea}
+.top img{display:block;width:min(340px,100%);height:auto}
+.hero{position:relative;background:#fff;color:#173060}
+.hero .pair{display:flex;gap:32px;max-width:1000px;margin:0 auto;padding:32px 20px 24px}
+.hero figure{flex:1;min-width:0;text-align:center}
+.hero img{display:block;width:100%;height:auto}
+.hero figcaption{margin-top:10px;font-size:13px;font-weight:bold;letter-spacing:.18em;color:#173060}
+.hero figcaption::after{content:"";display:block;width:32px;height:3px;background:#e0a84a;margin:8px auto 0}
+main{border-top:1px solid #dde3ea}
+.hero .text{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
+.hero .en{letter-spacing:.14em;font-size:clamp(14px,1.45vw,20px);font-weight:bold;white-space:nowrap;line-height:1.6}
+.hero .en::after{content:"";display:block;width:40px;height:3px;background:#e0a84a;margin-top:14px}
+@media(max-width:700px){.hero .pair{flex-direction:column;padding-top:12px}}
+main{padding:40px 20px 8px}
+h2{font-size:21px;margin-bottom:20px;border-left:4px solid #173060;padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{border:1px solid #dde3ea;border-radius:8px;padding:22px}
+.card h3{font-size:17px;margin-bottom:6px;color:#173060}
+.card p{font-size:14px;color:#52606d}
+section{margin-bottom:48px}
+a{color:#1d4f91}
+footer{border-top:1px solid #dde3ea;padding:24px 0 40px;font-size:13px;color:#7b8794}
+.note{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;flex-direction:column;align-items:flex-end}
+.note summary{list-style:none;cursor:pointer;background:#173060;color:#fff;border-radius:24px;padding:11px 20px;font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.2);width:max-content;margin-left:auto}
+.note summary::-webkit-details-marker{display:none}
+.note form{width:min(300px,calc(100vw - 32px));margin-top:8px;background:#fff;border:1px solid #c9d2dd;border-radius:12px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.note textarea,.note input:not([type=checkbox]){display:block;width:100%;margin-bottom:8px;padding:9px;border:1px solid #c9d2dd;border-radius:6px;font:inherit;font-size:14px}
+.note button{width:100%;background:#173060;color:#fff;border:0;border-radius:6px;padding:9px;font:inherit;cursor:pointer}
+.small{font-size:11px;color:#7b8794;margin-top:6px}
+#result{font-size:13px}
+footer{padding-bottom:90px!important}
+</style>
 </head>
 <body>
-<h1>진명구조기술사사무소 (JMSE)</h1>
-<p>건축물 구조설계와 구조검토를 하는 사무소입니다.</p>
-<h2>JM board mail</h2>
+<header class="top">
+<div class="wrap"><img src="logo.png" alt="진명구조기술사사무소 JINMYEONG STRUCTURAL ENGINEERING"></div>
+</header>
+<div class="hero">
+<div class="pair">
+<figure><img src="steel.jpg" alt="구조해석 결과를 색으로 표시한 철골 구조물 그림"></figure>
+</div>
+</div>
+<main class="wrap">
+<section>
+<h2>연락처</h2>
+<p>전화 <a href="tel:+82260140037">02-6014-0037</a></p>
+<p>메일 <a href="mailto:jmse@jmseng.co.kr">jmse@jmseng.co.kr</a></p>
+</section>
+</main>
+<footer>
+<div class="wrap">
 <p>JM board mail 은 사무소 내부 업무 게시판에서 쓰는 알림 도구입니다. 게시판에 호출 글이 올라오면 소유자 본인의 Gmail 계정으로 알림 메일을 보냅니다. 외부 사용자에게 제공하는 서비스가 아닙니다.</p>
 <p><a href="privacy.html">개인정보처리방침</a></p>
+<p>© 진명구조기술사사무소</p>
+</div>
+</footer>
+<details class="note">
+<summary>✉ 견적문의 쪽지</summary>
+<form id="ask" action="https://formsubmit.co/ajax/jmse@jmseng.co.kr" method="POST">
+<input type="hidden" name="_subject" value="[홈페이지 견적문의]">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+<textarea name="message" rows="4" required maxlength="3000" placeholder="문의 내용을 적어 주세요" aria-label="문의 내용"></textarea>
+<input name="contact" required maxlength="80" placeholder="답변 받을 연락처" aria-label="답변 받을 연락처">
+<button type="submit">보내기</button>
+<p class="small">보내면 <a href="privacy.html#inquiry">개인정보 수집·이용</a>에 동의한 것으로 봅니다.</p>
+<p id="result" role="status"></p>
+</form>
+</details>
+<script>
+// 넓은 화면에서는 쪽지 창을 열어 둠 (휴대폰에서는 화면을 가려서 버튼만)
+if (matchMedia("(min-width:1000px)").matches) document.querySelector(".note").open = true;
+document.getElementById("ask").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const f = e.target, out = document.getElementById("result"), btn = f.querySelector("button");
+  btn.disabled = true; out.textContent = "보내는 중입니다.";
+  try {
+    const r = await fetch(f.action, {method: "POST", headers: {Accept: "application/json"}, body: new FormData(f)});
+    if (String((await r.json()).success) !== "true") throw 0;
+    f.reset(); out.textContent = "문의가 접수됐습니다. 확인 후 연락드리겠습니다.";
+  } catch (_) {
+    out.textContent = "보내지 못했습니다. 전화나 메일로 문의해 주세요.";
+  }
+  btn.disabled = false;
+});
+</script>
 </body>
 </html>
